@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .meal-img{
+            width: 100px;
+            height: 80px;
+        }
+        .card{
+            border: 2px black solid;
+            width: 100px;
+            
+            padding: 20px 20px;
+            padding: 10px 10px;
+            margin-bottom: 5px;
+
+        }
+    </style>
+</head>
+<body>
+    <h1>Display Model & Media Quries</h1>
+
+    <form onsubmit="searchMeal(); return false;">
+    <input type="text" name="mealName" id="mealName" placeholder="Enter any Food">
+    <button>Search</button> <br><br>
+    </form>
+    <div id="meals-show"></div>
+    <script>
+       async function searchMeal() {
+    try {
+        const mealRef = document.querySelector("#mealName");
+        const meal = mealRef.value.trim();
+
+        if (!meal) {
+            alert("Please enter a food name");
+            return;
+        }
+
+        const response = await fetch(
+            `https://www.themealdb.com/api/json/v1/1/search.php?s=${meal}`
+        );
+
+        const data = await response.json();
+        const meals = data.meals;
+
+        const mealsShowRef = document.querySelector("#meals-show");
+        mealsShowRef.innerHTML = "";
+
+        if (!meals) {
+            mealsShowRef.innerHTML = "<h3>No meals found</h3>";
+            return;
+        }
+
+        meals.forEach((ml) => {
+            mealsShowRef.innerHTML += `
+                <div class="card">
+                    <img src="${ml.strMealThumb}" class="meal-img"/>
+                    <h3>${ml.strMeal}</h3> 
+                    <h5>${ml.strArea}</h5> 
+                    <h5>${ml.strCategory}</h5> 
+                </div>
+            `;
+        });
+
+    } catch (err) {
+        console.error(err);
+        alert("Something went wrong while fetching data.");
+    }
+}
+
+    </script>
+</body>
+</html>
